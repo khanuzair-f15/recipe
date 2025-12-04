@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Culinary Canvas - Simple Recipe Blog</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        header {
+            background-color: #d64d4d; /* Warm Red/Maroon */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .recipe-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .recipe-card {
+            width: 30%; /* Three cards per row */
+            margin-bottom: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* Ensures image stays within borders */
+        }
+        .recipe-card img {
+            width: 100%;
+            height: 200px; /* Fixed height for visual consistency */
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 15px;
+        }
+        .card-content h3 {
+            color: #d64d4d; /* Accent color for titles */
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .rating {
+            color: #ffc107; /* Star color (Yellow/Gold) */
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .submit-section {
+            background-color: #e0e0e0;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .submit-section input[type="text"], 
+        .submit-section textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .submit-section button {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .submit-section button:hover {
+            background-color: #d64d4d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Culinary Canvas</h1>
+        <p>Browse, Cook, and Share Your Favorite Recipes</p>
+    </header>
+
+    <div class="container">
+
+        <section id="browse">
+            <h2>🔍 Browse Recipes</h2>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <input type="text" placeholder="Search for ingredients or recipes..." style="width: 70%; padding: 12px; border: 2px solid #d64d4d; border-radius: 25px;">
+                <button style="background-color: #d64d4d; color: white; padding: 12px 20px; border: none; border-radius: 25px; margin-left: -5px;">Search</button>
+            </div>
+
+            <div class="recipe-grid">
+
+                <div class="recipe-card">
+                    <img src="https://www.recipetineats.com/tachyon/2023/10/Penne-Arrabbiata-1.jpg?resize=900%2C1125&zoom=0.72" alt="Spicy Tomato Pasta">
+                    <div class="card-content">
+                        <h3>Spicy Tomato Pasta</h3>
+                        <p>A quick and flavorful weeknight dinner.</p>
+                        <div class="rating">★★★★☆ (4.3 / 5)</div>
+                        <p style="font-size: 0.9em; color: #555;">Prep: 10 min | Cook: 20 min</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="data:image/jpeg;base64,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" alt="Rich Coconut Curry">
+                    <div class="card-content">
+                        <h3>Rich Coconut Curry</h3>
+                        <p>Creamy, aromatic, and totally vegetarian.</p>
+                        <div class="rating">★★★★★ (5.0 / 5)</div>
+                        <p style="font-size: 0.9em; color: #555;">Prep: 25 min | Cook: 45 min</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://www.thereciperebel.com/wp-content/uploads/2019/12/no-bake-lemon-cheesecake-www.thereciperebel.com-1200-20-of-53.jpg" alt="No-Bake Cheesecake">
+                    <div class="card-content">
+                        <h3>Lemon No-Bake Cheesecake</h3>
+                        <p>Light, tangy, and perfect for summer.</p>
+                        <div class="rating">★★★☆☆ (3.8 / 5)</div>
+                        <p style="font-size: 0.9em; color: #555;">Prep: 30 min | Chill: 4 hours</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        ---
+
+        <section id="submit-recipe" class="submit-section">
+            <h2>✍️ Submit Your Own Recipe</h2>
+            <p>We love to feature recipes from our community!  </p>
+            
+            <form action="#" method="GET"> 
+                <label for="recipe-title">Recipe Title:</label>
+                <input type="text" id="recipe-title" name="recipe-title" placeholder="E.g., Grandma's Best Cookies" required>
+                
+                <label for="ingredients">Ingredients (List):</label>
+                <textarea id="ingredients" name="ingredients" rows="4" placeholder="1 cup flour, 2 eggs, etc." required></textarea>
+                
+                <label for="instructions">Instructions:</label>
+                <textarea id="instructions" name="instructions" rows="6" placeholder="Step 1: Mix... Step 2: Bake..." required></textarea>
+                
+                <button type="submit">Submit Recipe Idea (Static)</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p style="text-align: center; padding: 20px; color: #666; font-size: 0.9em;">&copy; 2025 The Culinary Canvas. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
